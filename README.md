@@ -2,6 +2,10 @@
 
 RestaurantExplorer is a SwiftUI practice project for browsing recipes. The Discover screen uses the DummyJSON recipes API and shows each recipe’s photo, cuisine, rating, and combined prep and cook time.
 
+## Preview
+
+<img src="docs/screenshots/discover-dark.png" alt="Discover screen in dark mode showing recipes with photos, cuisines, ratings, and cooking times" width="300">
+
 ## Run locally
 
 1. Clone the repository and open the Xcode project.
