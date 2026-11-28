@@ -1,6 +1,6 @@
 //
-//  RestaurantListView.swift
-//  RestaurantExplorer
+//  RecipeListView.swift
+//  RecipeExplorer
 //
 //  Created by Akhil Anand Sirra on 26/11/26.
 //
@@ -8,9 +8,9 @@
 
 import SwiftUI
 
-struct RestaurantListView: View {
+struct RecipeListView: View {
 
-    @StateObject private var viewModel = RestaurantViewModel(networkService: NetworkService())
+    @StateObject private var viewModel = RecipeViewModel(networkService: NetworkService())
 
     var body: some View {
 
@@ -19,12 +19,12 @@ struct RestaurantListView: View {
             Group {
 
                 if viewModel.isLoading &&
-                    viewModel.restaurants.isEmpty {
+                    viewModel.recipes.isEmpty {
 
-                    ProgressView("Loading restaurants...")
+                    ProgressView("Loading recipes...")
 
                 } else if let error = viewModel.errorMessage,
-                          viewModel.restaurants.isEmpty {
+                          viewModel.recipes.isEmpty {
 
                     VStack(spacing: 16) {
 
@@ -33,41 +33,41 @@ struct RestaurantListView: View {
 
                         Button("Retry") {
                             Task {
-                                await viewModel.fetchRestaurants()
+                                await viewModel.fetchRecipes()
                             }
                         }
                         .buttonStyle(.borderedProminent)
                     }
 
-                } else if viewModel.restaurants.isEmpty {
+                } else if viewModel.recipes.isEmpty {
 
                     ContentUnavailableView(
-                        "No Restaurants",
+                        "No Recipes",
                         systemImage: "fork.knife"
                     )
 
                 } else {
 
-                    List(viewModel.restaurants) { restaurant in
+                    List(viewModel.recipes) { recipe in
 
-                        RestaurantRowView(
-                            restaurant: restaurant
+                        RecipeRowView(
+                            recipe: recipe
                         )
                     }
                     .listStyle(.plain)
                     .refreshable {
-                        await viewModel.fetchRestaurants()
+                        await viewModel.fetchRecipes()
                     }
                 }
             }
             .navigationTitle("Discover")
         }
         .task {
-            await viewModel.fetchRestaurants()
+            await viewModel.fetchRecipes()
         }
     }
 }
 
 #Preview {
-    RestaurantListView()
+    RecipeListView()
 }
