@@ -16,7 +16,7 @@ RestaurantExplorer is a SwiftUI practice project for browsing recipes. The Disco
    open RestaurantExplorer.xcodeproj
    ```
 
-2. Select the **RestaurantExplorer** scheme and an iPhone or iPad simulator running iOS 26.5 or later. The project’s minimum deployment target is iOS 26.5.
+2. Select the **RestaurantExplorer** scheme and an iPhone or iPad simulator running iOS 17.0 or later. The project’s minimum deployment target is iOS 17.0.
 3. Press **⌘R** to run. The app needs an internet connection to load recipes and images. The project requires no API key.
 
 ## Features
